@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+venv/
+.venv/
+env/
+
+# Trained model weights — stored via Git LFS, not plain git
+# Run: git lfs pull   after cloning to download these files
+embeddings*.npy
+checkpoint_*.npy
+
+# Corpus — download separately (README §4)
+text8
+text8.zip
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+cursorignore.md

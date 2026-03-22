@@ -1,0 +1,6 @@
+# Git LFS — large binary model weights
+# Addresses reviewer note: "models uploaded directly to GitHub,
+# though in real scenarios we expect more robust storage solutions"
+# Install LFS: https://git-lfs.github.com
+# After cloning: git lfs pull
+*.npy filter=lfs diff=lfs merge=lfs -text
