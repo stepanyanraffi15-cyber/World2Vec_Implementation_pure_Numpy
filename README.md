@@ -25,6 +25,9 @@ Trained on text8 (17M tokens, 71k vocabulary). 3 epochs, SGD + linear LR decay.
 | `war` | allied (0.787), wwii (0.782), guerrilla (0.781), stalingrad (0.775) |
 | `king` | vii (0.880), pretender (0.855), prince (0.851), pippin (0.848) |
 
+Loss is reported as the sum over 1 positive + k=10 negative terms per step (not per-sample average), so the theoretical floor is ~k·H(p) ≈ 2.5–3.0 at convergence.
+
+
 ### Analogies
 
 | Query | 3CosAdd | 3CosMul |
