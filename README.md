@@ -72,12 +72,10 @@ EMA loss from random baseline (7.62) to 2.90 over 100M training examples.
 
 ![PCA relational geometry](artifacts/pca_relations.png)
 
-> king→queen and man→woman point in approximately the same direction in embedding
-> space. This parallelism is the geometric property underlying analogy arithmetic.
-> The 3CosAdd failure (returning "babies" instead of "queen") is a corpus-size
-> artefact — text8 at 17M tokens is ~350× smaller than the Google News corpus
-> used in the original paper. The geometry is correct; the arithmetic is
-> corpus-limited. 3CosMul partially compensates — see the Analogies table.
+> Geographic and morphological analogies show strong parallel structure in this
+> projection (france→paris ∥ germany→berlin; big→bigger ∥ small→smaller).
+> Semantic analogies (king→queen vs man→woman) require a larger corpus to
+> separate cleanly in 2D — see the Analogies table for 3CosAdd/3CosMul on text8.
 
 ## What this implements
 
@@ -201,7 +199,7 @@ run `git lfs pull` after cloning.
 | File | Size | Description |
 |------|------|-------------|
 | `artifacts/pca_neighbors.png` | ~200 KB | PCA: query words + top-8 nearest neighbours, colour-coded by query |
-| `artifacts/pca_relations.png` | ~200 KB | PCA: parallel arrows proving king→queen ∥ man→woman geometric structure |
+| `artifacts/pca_relations.png` | ~200 KB | PCA: relation arrows; shaded parallelograms for geographic & morphological analogies |
 | `artifacts/loss_curve.png` | ~150 KB | Training loss curve (viewable on GitHub) |
 | `artifacts/results.md` | ~5 KB | Full nearest-neighbour and analogy output |
 | `embeddings_final.npy` | ~27 MB | Trained W matrix, float32 (Git LFS) |

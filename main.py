@@ -47,7 +47,6 @@ RELATION_PAIRS = [
 ]
 
 ANALOGY_GROUPS = [
-    ("king",   "queen",   "man",     "woman"),
     ("france", "paris",   "germany", "berlin"),
     ("big",    "bigger",  "small",   "smaller"),
 ]

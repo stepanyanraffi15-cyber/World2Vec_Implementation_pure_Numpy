@@ -361,7 +361,7 @@ def plot_pca_relations(
                  fontsize=13, pad=16)
     ax.text(
         0.5, 1.01,
-        "Parallel arrows = analogical structure (king→queen ∥ man→woman)",
+        "Parallel arrows: strong for geographic & morphological pairs on text8; semantic pairs need larger corpora",
         transform=ax.transAxes, ha="center", fontsize=9, color="#64748b",
     )
 
