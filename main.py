@@ -18,7 +18,7 @@ import numpy as np
 
 from evaluation import analogy, analogy_mul, nearest_neighbours, _normalise_rows
 from trainer import Trainer, TrainerConfig
-from visualise import plot_embeddings_pca
+from visualise import plot_pca_query_neighbors, plot_pca_relations
 
 
 SEED_WORDS = [
@@ -30,6 +30,26 @@ ANALOGY_TESTS = [
     ("king", "man", "woman"),
     ("france", "paris", "london"),
     ("big", "bigger", "small"),
+]
+
+PCA_QUERY_WORDS = [
+    "king", "queen", "france", "paris",
+    "germany", "berlin", "man", "woman",
+]
+
+RELATION_PAIRS = [
+    ("king",    "queen"),
+    ("man",     "woman"),
+    ("france",  "paris"),
+    ("germany", "berlin"),
+    ("big",     "bigger"),
+    ("small",   "smaller"),
+]
+
+ANALOGY_GROUPS = [
+    ("king",   "queen",   "man",     "woman"),
+    ("france", "paris",   "germany", "berlin"),
+    ("big",    "bigger",  "small",   "smaller"),
 ]
 
 
@@ -155,19 +175,21 @@ def main() -> None:
     np.save(args.output, model.W)
     print(f"\nEmbeddings saved → {args.output}")
 
-    pca_path = os.path.join("artifacts", "embeddings_pca.png")
-    plot_embeddings_pca(
-        model,
-        vocab,
-        output_path=pca_path,
-        seed_words=SEED_WORDS,
-        comparison_pairs=[
-            ("france", "paris"),
-            ("germany", "berlin"),
-            ("england", "london"),
-            ("king", "queen"),
-            ("man", "woman"),
-        ],
+    pca_neighbors_path = os.path.join("artifacts", "pca_neighbors.png")
+    plot_pca_query_neighbors(
+        model, vocab,
+        output_path=pca_neighbors_path,
+        query_words=PCA_QUERY_WORDS,
+        top_k=8,
+        mode="queries_and_neighbors",
+    )
+
+    pca_relations_path = os.path.join("artifacts", "pca_relations.png")
+    plot_pca_relations(
+        model, vocab,
+        output_path=pca_relations_path,
+        relation_pairs=RELATION_PAIRS,
+        analogy_groups=ANALOGY_GROUPS,
     )
 
     loss_curve_path = os.path.join("artifacts", "loss_curve.png")
@@ -181,7 +203,8 @@ def main() -> None:
     print(f"  Batch size      : {args.batch_size}")
     print(f"  Training time   : {train_time:.1f}s")
     print(f"  Output file     : {os.path.abspath(args.output)}")
-    print(f"  PCA plot        : {os.path.abspath(pca_path)}")
+    print(f"  PCA neighbors   : {os.path.abspath(pca_neighbors_path)}")
+    print(f"  PCA relations   : {os.path.abspath(pca_relations_path)}")
     print(f"  Loss curve      : {os.path.abspath(loss_curve_path)}")
     print(f"  Optimiser       : {'AdaGrad' if config.use_adagrad else 'SGD + linear decay'}")
 

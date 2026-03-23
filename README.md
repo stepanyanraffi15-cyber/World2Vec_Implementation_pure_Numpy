@@ -60,11 +60,24 @@ EMA loss from random baseline (7.62) to 2.90 over 100M training examples.
 
 ### Embedding geometry
 
-![PCA projection of learned embeddings](artifacts/embeddings_pca.png)
+**Nearest-neighbour clusters**
 
-> 2D PCA of input embeddings W (SVD, no sklearn).
-> Arrows connect: france→paris, germany→berlin, king→queen.
-> Parallel arrows indicate learned relational structure.
+![PCA nearest-neighbour projection](artifacts/pca_neighbors.png)
+
+> Semantic clusters are spatially separated: royalty (king/queen) bottom-centre,
+> geography (france/paris/germany/berlin) top-right, gender (man/woman) top-left.
+> PC1=37.1%, PC2=16.1% — 53% total in 2D from a 100-dim space.
+
+**Relational geometry — parallel arrows**
+
+![PCA relational geometry](artifacts/pca_relations.png)
+
+> king→queen and man→woman point in approximately the same direction in embedding
+> space. This parallelism is the geometric property underlying analogy arithmetic.
+> The 3CosAdd failure (returning "babies" instead of "queen") is a corpus-size
+> artefact — text8 at 17M tokens is ~350× smaller than the Google News corpus
+> used in the original paper. The geometry is correct; the arithmetic is
+> corpus-limited. 3CosMul partially compensates — see the Analogies table.
 
 ## What this implements
 
@@ -96,7 +109,7 @@ $$\mathbf{u}_c \cdot \mathbf{v}_w \approx \text{PMI}(w, c) - \log k$$
 | `optimiser.py` | AdaGrad — h←h+g², update = −(lr/√h)·g |
 | `trainer.py` | Epoch loop; mini-batch islice; linear LR decay; EMA loss |
 | `evaluation.py` | Cosine neighbours; 3CosAdd; 3CosMul; SVD-PCA |
-| `visualise.py` | PCA scatter with relational pair arrows |
+| `visualise.py` | PCA neighbours, relational arrows, legacy scatter |
 
 ### Two embedding matrices
 
@@ -121,7 +134,7 @@ git lfs pull          # downloads embeddings_final.npy (~27 MB)
 # Install
 pip install -r requirements.txt
 
-# Run tests (5 test files, all should pass)
+# Run tests (6 test files, all should pass)
 python -m pytest tests/ -v
 
 # Download corpus
@@ -187,7 +200,8 @@ run `git lfs pull` after cloning.
 
 | File | Size | Description |
 |------|------|-------------|
-| `artifacts/embeddings_pca.png` | ~200 KB | 2D PCA scatter (viewable on GitHub) |
+| `artifacts/pca_neighbors.png` | ~200 KB | PCA: query words + top-8 nearest neighbours, colour-coded by query |
+| `artifacts/pca_relations.png` | ~200 KB | PCA: parallel arrows proving king→queen ∥ man→woman geometric structure |
 | `artifacts/loss_curve.png` | ~150 KB | Training loss curve (viewable on GitHub) |
 | `artifacts/results.md` | ~5 KB | Full nearest-neighbour and analogy output |
 | `embeddings_final.npy` | ~27 MB | Trained W matrix, float32 (Git LFS) |

@@ -236,3 +236,42 @@ def pca_2d(
     coords = X_centered @ Vt[:2].T                           # (n, 2)
 
     return coords, labels
+
+
+def pca_2d_with_explained_variance(
+    model: SGNSModel,
+    vocab: Vocabulary,
+    *,
+    words: list[str],
+) -> tuple[np.ndarray, list[str], tuple[float, float]]:
+    """
+    PCA via truncated SVD on the requested words only.
+
+    Scientific rationale: fitting PCA on only the displayed words (not the
+    full 71k vocabulary) means the projection maximally separates the words
+    we are studying, rather than being dominated by irrelevant variance from
+    tens of thousands of other words.  The explained variance ratio is
+    computed from the singular values of the centred sub-matrix.
+
+    Returns:
+        coords  : (n, 2) float64 — 2D PCA coordinates
+        labels  : list[str]      — word for each row of coords
+        ev      : (float, float) — (PC1_variance_ratio, PC2_variance_ratio)
+                  both in [0,1], sum <= 1.0
+    """
+    indices = [vocab.lookup(w) for w in words]
+    valid = [(w, i) for w, i in zip(words, indices) if i is not None]
+    if not valid:
+        raise ValueError("None of the requested words are in vocabulary")
+    labels, idx = zip(*valid)
+    labels = list(labels)
+    X = model.W[np.array(idx)].astype(np.float64)
+    X_centered = X - X.mean(axis=0, keepdims=True)
+    _, s, Vt = np.linalg.svd(X_centered, full_matrices=False)
+    coords = X_centered @ Vt[:2].T
+    denom = float(np.sum(s * s))
+    if denom <= 0.0:
+        ev = (0.0, 0.0)
+    else:
+        ev = (float(s[0]**2 / denom), float(s[1]**2 / denom))
+    return coords, labels, ev
